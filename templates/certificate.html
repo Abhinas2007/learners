@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Completion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0a0f1c;
+            color: #f0f4ff;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .cert-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 60px 80px;
+            text-align: center;
+            max-width: 900px;
+            width: 90%;
+            position: relative;
+        }
+
+        .cert-container::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 2px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .cert-header {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            background: linear-gradient(90deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .cert-subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .student-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #fff;
+            margin: 20px 0;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.5);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .cert-body {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .course-title {
+            font-size: 2rem;
+            color: #3b82f6;
+            font-weight: 600;
+            margin: 20px 0 40px;
+        }
+
+        .cert-footer {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #14b8a6;
+            margin-bottom: 5px;
+        }
+
+        .role {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .seal {
+            position: absolute;
+            bottom: 40px;
+            right: 50px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #fbbf24, #d97706);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+            transform: rotate(-15deg);
+        }
+
+        .seal::after {
+            content: '★';
+            font-size: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cert-container {
+            animation: fadeIn 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="cert-container">
+        <h1 class="cert-header">Certificate of Completion</h1>
+        <p class="cert-subtitle">This is to proudly certify that</p>
+        
+        <h2 class="student-name">{{ name }}</h2>
+        
+        <p class="cert-body">has successfully completed all lectures, examinations, and coursework for</p>
+        
+        <h3 class="course-title">{{ course }}</h3>
+        
+        <div class="cert-footer">
+            <div>
+                <div class="signature">EduSphere AI</div>
+                <div class="role">Platform Director</div>
+            </div>
+            <div>
+                <div class="signature">Dr. Evaluation</div>
+                <div class="role">Lead Instructor</div>
+            </div>
+        </div>
+
+        <div class="seal">VERIFIED</div>
+    </div>
+</body>
+</html>

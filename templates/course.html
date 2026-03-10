@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="course-detail-page">
+    <div class="course-banner glass-card">
+        <h1>{{ course.title }}</h1>
+        <div class="course-meta">
+            <span class="badg">{{ course.level }}</span>
+            <span class="instructor">Instructor: {{ course.instructor }}</span>
+        </div>
+    </div>
+    
+    <div class="course-content-grid">
+        <main class="course-description glass-card">
+            <h2>About This Course</h2>
+            <p>{{ course.description }}</p>
+            
+            <div class="skills-covered">
+                <h3>Skills You Will Gain</h3>
+                <div class="course-tags">
+                    {% for tag in course.tags %}
+                        <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            {% if enrolled %}
+            <div class="curriculum mt-4">
+                <h3>Curriculum Overview</h3>
+                
+                {% if course.content %}
+                    <div class="course-modules">
+                    {% for module in course.content %}
+                        <div class="module-card glass-card mb-4 mt-3" style="background: rgba(255,255,255,0.02);">
+                            <h4 style="color: #c4b5fd;">{{ module.module }}</h4>
+                            
+                            {% if module.video_url %}
+                            <div class="video-section mt-3 mb-3">
+                                <iframe width="100%" height="400" src="{{ module.video_url }}" title="Course Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius: 12px; border: 1px solid var(--glass-border);"></iframe>
+                            </div>
+                            {% endif %}
+
+                            {% if module.notes %}
+                            <div class="notes-section mt-3">
+                                <h5>📄 Comprehensive Notes</h5>
+                                <ul class="notes-list mt-2" style="color: var(--text-secondary); padding-left: 20px; margin-bottom: 15px;">
+                                {% for note in module.notes %}
+                                    <li style="margin-bottom: 5px;">{{ note }}</li>
+                                {% endfor %}
+                                </ul>
+                            </div>
+                            {% endif %}
+                            
+                            {% if module.qa %}
+                            <div class="qa-section mt-3">
+                                <h5>❓ Frequently Asked Questions</h5>
+                                <div class="qa-list mt-2">
+                                {% for item in module.qa %}
+                                    <div class="qa-item mb-2">
+                                        <strong>Q: {{ item.q }}</strong>
+                                        <p style="color: var(--text-secondary); margin-bottom: 5px;">A: {{ item.a }}</p>
+                                    </div>
+                                {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            {% if module.programs %}
+                            <div class="programs-section mt-3">
+                                <h5>💻 Example Programs</h5>
+                                {% for prog in module.programs %}
+                                    <div class="program-box mt-2 mb-3">
+                                        <h6 style="color: #93c5fd;">{{ prog.name }}</h6>
+                                        <pre style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 8px; overflow-x: auto; border: 1px solid var(--glass-border); margin-top: 5px;"><code>{{ prog.code }}</code></pre>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    </div>
+                {% else %}
+                <ul class="curriculum-list">
+                    <li><span class="module-number">1</span> Introduction & Basics</li>
+                    <li><span class="module-number">2</span> Core Concepts Deep Dive</li>
+                    <li><span class="module-number">3</span> Advanced Techniques</li>
+                    <li><span class="module-number">4</span> Final Project</li>
+                </ul>
+                {% endif %}
+            </div>
+            
+            <div class="exam-section mt-4 glass-card" style="background: rgba(139, 92, 246, 0.05); border-color: rgba(139, 92, 246, 0.2);">
+                <h3 style="color: #c4b5fd;">🎓 Course Certification Exam</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 15px;">Ready to prove your skills? Take the final exam to earn your certificate.</p>
+                
+                <div class="input-group" style="flex-direction: column; gap: 15px;">
+                    <input type="text" id="studentName" placeholder="Enter your full name for the certificate" style="width: 100%;">
+                    
+                    {% if course.exam %}
+                        {% for question in course.exam %}
+                        <div class="question-block" style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; border: 1px solid var(--glass-border); margin-bottom: 10px;">
+                            <p style="margin-bottom: 10px;"><strong>Q{{ loop.index }}: {{ question.text }}</strong></p>
+                            {% for option in question.options %}
+                                <label style="display: block; margin-bottom: 5px;">
+                                    <input type="radio" name="{{ question.id }}" value="{{ option.val }}"> {{ option.val }}) {{ option.label }}
+                                </label>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; border: 1px solid var(--glass-border);">
+                            <p style="margin-bottom: 10px;"><strong>Q1: What is the main purpose of this course?</strong></p>
+                            <label style="display: block; margin-bottom: 5px;"><input type="radio" name="q1" value="A"> A) To learn the foundational concepts</label>
+                            <label style="display: block; margin-bottom: 5px;"><input type="radio" name="q1" value="B"> B) To eat pizza</label>
+                            
+                            <p style="margin-top: 15px; margin-bottom: 10px;"><strong>Q2: Did you complete all the modules?</strong></p>
+                            <label style="display: block; margin-bottom: 5px;"><input type="radio" name="q2" value="A"> A) Yes, absolutely!</label>
+                            <label style="display: block; margin-bottom: 5px;"><input type="radio" name="q2" value="B"> B) No, not yet.</label>
+                        </div>
+                    {% endif %}
+
+                    <button id="submitExamBtn" class="btn-primary" style="width: 100%;">Submit Exam & Claim Certificate</button>
+                    <div id="examResult" class="mt-2 text-center" style="display: none; padding: 10px; border-radius: 8px;"></div>
+                </div>
+            </div>
+            {% else %}
+            <div class="enroll-prompt mt-4 glass-card text-center" style="padding: 40px; background: rgba(59, 130, 246, 0.05); border-color: rgba(59, 130, 246, 0.2);">
+                <h3 style="color: #93c5fd; margin-bottom: 15px;">🔒 Course Content Locked</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 25px;">Please enroll to unlock all video lectures, comprehensive notes, interactive programs, and the final certification exam.</p>
+                <a href="{{ url_for('enroll_course', course_id=course.id) }}" class="btn-primary" style="display: inline-block;">Start Learning Now</a>
+            </div>
+            {% endif %}
+        </main>
+        
+        <aside class="course-sidebar glass-card">
+            <div class="enroll-box">
+                <span class="course-price" style="color: var(--accent-teal);">Free</span>
+                {% if not enrolled %}
+                <a href="{{ url_for('enroll_course', course_id=course.id) }}" class="btn-primary w-100 mt-2" style="display: block; box-sizing: border-box;">Start Learning</a>
+                {% else %}
+                <div class="mt-2" style="color: #14b8a6; font-weight: bold; background: rgba(20, 184, 166, 0.1); padding: 10px; border-radius: 8px; border: 1px solid rgba(20, 184, 166, 0.3);">✅ Enrolled</div>
+                {% endif %}
+                <p class="money-back">Open access for everyone</p>
+            </div>
+            
+            <div class="course-features mt-4">
+                <h4>Includes Full Access</h4>
+                <ul>
+                    <li>🎥 On-demand video lectures</li>
+                    <li>📄 Comprehensive Notes & Q&A</li>
+                    <li>💻 Interactive Coding Exercises</li>
+                    <li>🏆 Certificate of Completion</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Make course data available to JS. We inject it properly as a JS object.
+    const courseExamJson = '{{ course.exam | tojson | safe if course.exam else "null" }}';
+    const courseExam = JSON.parse(courseExamJson);
+
+    document.getElementById('submitExamBtn')?.addEventListener('click', async () => {
+        const studentName = document.getElementById('studentName').value;
+        const resultDiv = document.getElementById('examResult');
+        
+        if (!studentName.trim()) {
+            alert('Please enter your name for the certificate.');
+            return;
+        }
+
+        let score = 0;
+
+        if (courseExam) {
+            let correct = 0;
+            // Validate all questions answered
+            for (const q of courseExam) {
+                const answer = document.querySelector(`input[name="${q.id}"]:checked`)?.value;
+                if (!answer) {
+                    alert('Please answer all questions before submitting.');
+                    return;
+                }
+                if (answer === q.answer) {
+                    correct++;
+                }
+            }
+            // Calculate percentage
+            score = Math.round((correct / courseExam.length) * 100);
+        } else {
+            // Fallback for static questions
+            const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+            const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+            
+            if (!q1 || !q2) {
+                alert('Please answer all questions before submitting.');
+                return;
+            }
+            score = (q1 === 'A' && q2 === 'A') ? 100 : 0;
+        }
+
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = 'Submitting Exam...';
+        resultDiv.style.background = 'rgba(59, 130, 246, 0.2)';
+
+        try {
+            const response = await fetch('/api/exam', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    course_id: "{{ course.id }}", 
+                    student_name: studentName,
+                    score: score
+                })
+            });
+            const data = await response.json();
+            
+            if (response.ok && data.success) {
+                resultDiv.style.background = 'rgba(20, 184, 166, 0.2)';
+                resultDiv.style.color = '#5eead4';
+                resultDiv.innerHTML = `<strong>🎉 Congratulations! You passed. Generating certificate...</strong>`;
+                
+                // Redirect to certificate page after a small delay
+                setTimeout(() => {
+                    const certUrl = `/certificate?name=${encodeURIComponent(data.certificate.name)}&course=${encodeURIComponent(data.certificate.course)}`;
+                    window.open(certUrl, '_blank'); // Open in new tab
+                }, 1500);
+            } else {
+                resultDiv.style.background = 'rgba(248, 113, 113, 0.2)';
+                resultDiv.style.color = '#fca5a5';
+                resultDiv.innerHTML = `<strong>❌ ${data.message || 'Exam Failed. Try again.'}</strong>`;
+            }
+        } catch (error) {
+            resultDiv.style.background = 'rgba(248, 113, 113, 0.2)';
+            resultDiv.style.color = '#fca5a5';
+            resultDiv.innerHTML = `<strong>Failed to submit exam.</strong>`;
+        }
+    });
+</script>
+{% endblock %}

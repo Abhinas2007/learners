@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - EduSphere{% endblock %}
+
+{% block content %}
+<div class="about-page" style="margin-top: 60px; max-width: 900px; margin-left: auto; margin-right: auto;">
+    
+    <div class="glass-card" style="text-align: center; padding: 60px 40px; margin-bottom: 40px;">
+        <h1 style="font-size: 3rem; margin-bottom: 20px;">About <span class="highlight">EduSphere</span></h1>
+        <p style="color: var(--text-secondary); font-size: 1.2rem; max-width: 700px; margin: 0 auto;">
+            We are dedicated to providing the most advanced, premium, and free learning experiences to students worldwide. Built with cutting-edge technologies, our platform makes mastering new skills easier than ever.
+        </p>
+    </div>
+
+    <div class="team-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+        
+        <!-- CEO Profile -->
+        <div class="team-card glass-card" style="text-align: center; padding: 40px;">
+            <div class="avatar" style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-blue), var(--accent-teal)); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: bold; color: white;">
+                A
+            </div>
+            <h2 style="color: #f0f4ff; margin-bottom: 5px;">Abhinas Mallik</h2>
+            <p style="color: var(--accent-blue); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 15px;">Chief Executive Officer</p>
+            <p style="color: var(--text-secondary);">
+                Visionary leader driving the mission to make high-quality, professional education universally accessible.
+            </p>
+        </div>
+
+        <!-- Developer Profile -->
+        <div class="team-card glass-card" style="text-align: center; padding: 40px;">
+            <div class="avatar" style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: bold; color: white;">
+                A
+            </div>
+            <h2 style="color: #f0f4ff; margin-bottom: 5px;">Ayush Dash</h2>
+            <p style="color: var(--accent-purple); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 15px;">Lead Software Developer</p>
+            <p style="color: var(--text-secondary);">
+                Architect and engineer behind the platform's seamless UI, Python backend, and C++ recommendation engine.
+            </p>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

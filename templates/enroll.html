@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="enrollment-page" style="margin-top: 60px; max-width: 600px; margin-left: auto; margin-right: auto;">
+    <div class="glass-card" style="text-align: center; padding: 40px;">
+        <h1 style="margin-bottom: 10px;">Enroll in <span class="highlight">{{ course.title }}</span></h1>
+        <p style="color: var(--text-secondary); margin-bottom: 30px;">You're just one step away from starting your learning journey. Registration is completely free!</p>
+        
+        <form action="{{ url_for('course_detail', course_id=course.id) }}" method="GET" style="text-align: left;">
+            <div style="margin-bottom: 20px;">
+                <label for="fullName" style="display: block; margin-bottom: 8px; color: #cbd5e1;">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required style="width: 100%; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.2); color: white; display: block; box-sizing: border-box;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label for="email" style="display: block; margin-bottom: 8px; color: #cbd5e1;">Email Address</label>
+                <input type="email" id="email" name="email" required style="width: 100%; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.2); color: white; display: block; box-sizing: border-box;">
+            </div>
+            
+            <div style="margin-bottom: 30px; display: flex; align-items: flex-start; gap: 10px;">
+                <input type="checkbox" id="terms" required style="margin-top: 5px;">
+                <label for="terms" style="color: var(--text-secondary); font-size: 0.9rem;">I agree to the <a href="#" style="color: var(--accent-blue);">Terms of Service</a> and commit to completing the coursework associated with this free program.</label>
+            </div>
+            
+            <button type="submit" class="btn-primary w-100" style="padding: 15px; font-size: 1.1rem;">Confirm Enrollment & Start Course</button>
+        </form>
+        
+        <div style="margin-top: 20px;">
+            <a href="{{ url_for('course_detail', course_id=course.id) }}" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">← Back to Course Details</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

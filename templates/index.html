@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Unlock Your Potential with <span class="highlight">Premium Learning</span></h1>
+        <p class="hero-subtitle">Discover courses tailored to your skills. Powered by an advanced AI recommendation engine.</p>
+        
+        <div class="recommendation-widget glass-card">
+            <h3>Get Personalized Course Recommendations</h3>
+            <div class="input-group">
+                <input type="text" id="profileInput" placeholder="E.g., I want to learn web design and HTML...">
+                <button id="recommendBtn" class="btn-primary">Analyze</button>
+            </div>
+            <div id="recommendationResult" class="recommendation-result" style="display: none;"></div>
+        </div>
+    </div>
+</section>
+
+<section class="courses-section">
+    <h2 class="section-title">Top Courses</h2>
+    <div class="course-grid">
+        {% for course in courses %}
+        <div class="course-card glass-card">
+            <div class="course-header">
+                <span class="course-level">{{ course.level }}</span>
+            </div>
+            <div class="course-body">
+                <h3>{{ course.title }}</h3>
+                <p>{{ course.description }}</p>
+                <div class="course-tags">
+                    {% for tag in course.tags %}
+                        <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="course-footer">
+                <span class="instructor">👨‍🏫 {{ course.instructor }}</span>
+                <a href="{{ url_for('course_detail', course_id=course.id) }}" class="btn-secondary">View Course</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('recommendBtn').addEventListener('click', async () => {
+        const input = document.getElementById('profileInput').value;
+        const resultDiv = document.getElementById('recommendationResult');
+        
+        if (!input.trim()) return;
+
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = '<span class="loader"></span> Analyzing profile...';
+
+        try {
+            const response = await fetch('/api/recommend', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ profile: input })
+            });
+            const data = await response.json();
+            
+            if (response.ok) {
+                resultDiv.innerHTML = `<strong>✨ ${data.recommendations}</strong>`;
+            } else {
+                resultDiv.innerHTML = `<span class="error">${data.error}</span>`;
+            }
+        } catch (error) {
+            resultDiv.innerHTML = `<span class="error">Failed to get recommendations.</span>`;
+        }
+    });
+</script>
+{% endblock %}
